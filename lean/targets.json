@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-071922-0358-MarkovUniquenessConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a2dd0baae914e076c5ef62885fc68648ff04b6d539fb68fd5d40cb63e0bc07c0",
+      "source": {
+        "revision": "9bb6f310295cf1d0cd16ee14e968037669e4a86c",
+        "path": "README.md",
+        "sha256": "6602fcaf3569b17bd757633151bad110531dc143fbfc9ca9a5320a4dfee8d766",
+        "authors": [
+          "Georg Frobenius"
+        ],
+        "locator": "Frobenius (1913), § 1, printed p. 461, paragraph beginning “Bei Anwendung dieses Verfahrens”. Definition in § 1, p. 459, equation (1).",
+        "prior_credit": "Georg Frobenius posed the uniqueness question in 1913. Hu Tan and Ying Zhang restated the conjecture and reported a bounded computational verification in arXiv:2611.01007v1."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is each positive integer $m$ the largest coordinate of at most one normalized Markov triple? Equivalently, is every Markov number the largest coordinate of exactly one normalized Markov triple?",
+          "title": "Markov Uniqueness Conjecture",
+          "value": "A single proposition expresses whether the maximum determines a normalized solution of the Markov equation. The nondecreasing order gives each set of coordinates with multiplicity a single representative, and the quantifier covers every positive maximum."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，是否至多有一个标准化 Markov 三元组以它为最大坐标？等价地，每个 Markov 数是否恰好是一个标准化 Markov 三元组的最大坐标？",
+          "title": "Markov 数唯一性猜想",
+          "value": "用一个命题表达最大坐标能否确定 Markov 方程的标准化正整数解。非降序排列使每组坐标只对应一个三元组，量词覆盖所有正整数最大值。"
+        }
+      }
+    }
+  }
 }
