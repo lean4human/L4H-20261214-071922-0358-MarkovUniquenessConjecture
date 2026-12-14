@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and signed integer solutions are excluded. Repeated positive coordinates such as those of (1,1,2) satisfy the non-strict inequalities.",
+      "clause": "en-equation",
+      "conclusion": "The English equation defines the underlying solutions. The Lean predicate directly represents their normalized representatives.",
+      "definitions": "Over ℕ, the Lean conjunction uses x²+y²+z²=3xyz with the same three exponents and the same coefficient 3 as the English display.",
+      "dependencies": "The equality is over natural-number arithmetic. The pinned IsMarkovTriple definition has the same four conjuncts in the same order.",
+      "hypotheses": "The tests 0 < x, x ≤ y, and y ≤ z imply positivity for y and z by transitivity.",
+      "nonvacuity": "The tuple (1,2,5) satisfies the order and the equation since 1+4+25=30=3·1·2·5.",
+      "quantifiers": "The three coordinates range over ℕ and each invocation tests the ordered tuple supplied to the local predicate.",
+      "scope_and_credit": "Frobenius §1, printed p. 459, Eq. (1) supplies the equation, while Markov studied the solution family. The equation sets up the later uniqueness question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三个零虽然满足代数等式，首项正性会排除它们。坐标相等时仍可满足非严格次序。",
+      "clause": "zh-equation",
+      "conclusion": "中文定义给出方程的正整数解。Lean 将方程条件与后文的标准化条件合并为一个谓词。",
+      "definitions": "中文公式的三项平方、等号和右侧系数三逐项对应 Lean 的自然数加法、幂和乘法。",
+      "dependencies": "等式使用自然数算术，上游固定 IsMarkovTriple 的等式和正性条件逐字对应当前 Lean 条件。",
+      "hypotheses": "零小于首项，首项不大于中项，中项不大于末项。由传递性得到三个坐标均为正整数。",
+      "nonvacuity": "三元组 (1,1,2) 是见证，左侧为 1+1+4=6，右侧为 3·1·1·2=6。",
+      "quantifiers": "三个坐标都在自然数中取值。局部谓词每次检查传入的一个有序三元组，排序前的正整数解可按数值重排。",
+      "scope_and_credit": "方程见 Frobenius 1913 年原刊第 459 页式（1）。该研究传统来自 Markov，最大值唯一性提问归于 Frobenius。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weak order retains (1,1,1) and (1,1,2). Moving equal entries leaves the same representative.",
+      "clause": "en-normalization",
+      "conclusion": "A witness q with fixed last coordinate c identifies exactly the sorted triple (q.1,q.2,c). Equality of pairs is equality of the other coordinates.",
+      "definitions": "With x positive and x ≤ y ≤ z, sorting up to permutation gives one ordered representative of the same multiset of coordinates.",
+      "dependencies": "The identification uses symmetry of the displayed equation and uniqueness of sorting a multiset into nondecreasing order.",
+      "hypotheses": "The equation is symmetric in the coordinates, so sorting any positive solution preserves the defining constraints.",
+      "nonvacuity": "The permutations (5,1,2) and (2,5,1) both sort to the valid representative (1,2,5).",
+      "quantifiers": "For any three coordinates, the order tests are on x, y and z of the same triple and are part of every predicate occurrence.",
+      "scope_and_credit": "Tan and Zhang v1 §1 p. 1 explicitly use this normalization. It encodes the distinct solutions counted in Frobenius’s question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非严格不等号允许 (1,1,1) 与 (1,1,2)。交换相等的坐标仍得到同一个三元组。",
+      "clause": "zh-normalization",
+      "conclusion": "固定最大值 c 时，满足条件的 q 唯一确定标准化三元组。两个 q 相等就表示另两个坐标逐项相等。",
+      "definitions": "首项正而且依次非降，正是中文的不等式链。保留坐标的重复次数后，每种排列有同一个代表。",
+      "dependencies": "等价需要方程的置换对称性，以及非降序排序在有限坐标多重集上的唯一性。",
+      "hypotheses": "方程的三项平方和及三项乘积都对置换不变，因此排序仍得到一个正整数解。",
+      "nonvacuity": "例如 (2,1,1) 与 (1,2,1) 各自排序后都得到 (1,1,2)，该三元组通过谓词的全部条件。",
+      "quantifiers": "非降序比较发生在同一次谓词调用的三项之间。该条件同时适用于前件见证和结论中的有序数对。",
+      "scope_and_credit": "Tan 与 Zhang 的 v1 第 1 节第 1 页明定非降序及排列只计一次。本站用这一规范表达 Frobenius 所说的不同解。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction keeps the designated occurrence even when coordinate values coincide. The all-zero tuple cannot witness c=0.",
+      "clause": "en-markov-number",
+      "conclusion": "The two mutations yield a normalized solution with c first. A first-coordinate witness already gives an occurrence in the source sense.",
+      "definitions": "The source defines membership by occurrence at any coordinate. The pinned Lean membership test asks for a normalized triple with c first.",
+      "dependencies": "Vieta mutation is justified by the sum and product of the two quadratic roots and preserves positive integrality in these steps.",
+      "hypotheses": "Fix the occurrence c and sort the other entries u≤v. Vieta mutation gives w=3cv−u≥2v and w≥2c, then replacing v gives 3cw−v>w.",
+      "nonvacuity": "The number 5 occurs as the maximum of (1,2,5). Holding 5 gives the first-coordinate witness (5,29,433).",
+      "quantifiers": "For each fixed c, a and b are existentially quantified only in the antecedent and have no scope over the result pair q.",
+      "scope_and_credit": "The any-coordinate definition follows Frobenius §1 and the pinned upstream documentation. The first-coordinate encoding is already in upstream IsMarkovNumber.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当坐标相等时仍可选定固定的那一项，例如 (1,1,1)。当 c 为零时，首项正性排除前件。",
+      "clause": "zh-markov-number",
+      "conclusion": "两次替换可得到以 c 为最小坐标的标准化三元组。以 c 为首项的解直接满足中文的出现条件。",
+      "definitions": "原题以任一坐标出现定义 Markov 数。Lean 以前件中的首项出现实现同一个数的集合。",
+      "dependencies": "替换来自同一个 Markov 二次式的另一根。由正整数的不等式可知两次替换保留方程和正性。",
+      "hypotheses": "给定含 c 的解，记另外两项为 u≤v。保留 c，先把 u 换成 3cv−u，再用同一规则替换 v。新值依次增大并超过 c。",
+      "nonvacuity": "数 2 可在 (1,1,2) 中作最大坐标。固定 2 后的上升替换依次产生 5 与 29，得到首项见证 (2,5,29)。",
+      "quantifiers": "每个 c 分别判定。存在量词只绑定前件的 a、b，既不使最大值 c 随见证变化，也不约束结论数对 q。",
+      "scope_and_credit": "Frobenius 第 1 节先定义 Markov 数，再固定出现的坐标讨论解链。固定上游第 53–56 行明确改用最小坐标见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A non-Markov positive c has an empty set of triples and satisfies at-most-one vacuously. At c=0 the Lean antecedent is false.",
+      "clause": "en-uniqueness",
+      "conclusion": "A proof gives uniqueness and answers Frobenius’s collision question in the negative. A disproof is classically equivalent to two distinct normalized triples with the same maximum.",
+      "definitions": "A normalized triple ending in c corresponds bijectively to a pair q satisfying isMarkovTriple q.1 q.2 c.",
+      "dependencies": "The equivalence uses the existence of a maximum representative, supplied by the descent with c fixed, and the equivalence of first-coordinate and any-coordinate membership.",
+      "hypotheses": "Any occurrence of c can be made maximal by holding c and descending the maximum with Vieta mutations. Thus every eligible c has a maximum witness.",
+      "nonvacuity": "For c=1, (1,1,1) witnesses both occurrence and the maximum. The triple (1,1,2) also contains 1 but has maximum 2.",
+      "quantifiers": "The quantified c ranges over all naturals. Each antecedent is local to c and the existentially unique pair q keeps that same c as the maximum.",
+      "scope_and_credit": "Frobenius §1 p. 461 asks the unrestricted collision question. Tan and Zhang Theorem 2.2 yields injectivity for c≤10^500000 conditional on the stated computation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不曾出现的正整数对应空集，满足至多一个。零被前件排除，相等坐标的两个初始解仍在论域中。",
+      "clause": "zh-uniqueness",
+      "conclusion": "证明 P 给出每个合格 c 的唯一数对，对原刊能否发生碰撞回答否。经典逻辑下，证明 ¬P 等价于给出同一最大值配两组不同的标准化数对，对原刊回答是。",
+      "definitions": "q 的第一、第二投影是两个按非降序排列的小坐标。连同 c 可还原原句中的唯一标准化解。",
+      "dependencies": "等价依赖固定 c 的 Vieta 下降给出存在性，以及固定 c 的两次上升将任意坐标见证转为首项见证。",
+      "hypotheses": "沿固定 c 的解链下降到 c 为最大值，保证合格 c 至少有一个解，使前一问的至多一个加强为恰好一个。",
+      "nonvacuity": "c=2 的最大值见证为 (1,1,2)，首项见证为 (2,5,29)。同一个 c 的前件和结论都可有实际见证。",
+      "quantifiers": "全称 c 没有数值上界，前件仅选出 Markov 数。唯一存在量词只绑定自然数对 q，末项在整个后件中固定为 c。",
+      "scope_and_credit": "原问归功 Frobenius。Tan 与 Zhang 报告的范围含上界 10^500000，Baragar 定理 0.1 只覆盖带素数条件的最大坐标。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c3779c5c9864af662072a6a5e3f16e8ad20bb1c62e6fa74c484257160d80b0d7",
+  "repository": "lean4human/L4H-20261214-071922-0358-MarkovUniquenessConjecture",
+  "reviewer_operation": "site-review-hd50Mue03p9FcgygbTxE2DTUZ2c2YGv2TAAz98JDMIc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "对照 Frobenius 1913 年原刊印本第 461 页的影像。该段在固定 p 的替换链背景中把开放问题明确表为两组不同解能否同以 p 为最大值。第 459 页式（1）给出方程和 Markov 数定义。第 474 页第 8 节以两个不同的正分数能否对应同一个 Markov 数重述问题，并回指第 1 节。标准化把置换合并，原刊所问的一项完整碰撞问题因而保留。保持 c，若排序后的最大值 z>c，替换 z 为 3xy−z。除 (x,y)=(1,1) 外，二次式 t²−3xyt+x²+y² 在 y 处为负，故两个根满足 0<3xy−z<y<z。例外的 (1,1,2) 可下降到 (1,1,1)。最大值递降且不会低于 c，给出以 c 为末项的见证。反向以 c 固定做两次上升给出以 c 为首项的见证。于是双语题面的全体正整数至多一个和 Lean 的每个 Markov 数恰好一个等价。Tan 与 Zhang v1 第 1 节第 1 页重述同一原问，第 2 页式（2）和定理 2.2 只报告含上界 10^500000 的有限注入性，依赖完整枚举、重复键筛选和正确模重放。第 3.2 节说明留存审计未重新生成已删除的筛选桶。Baragar 定理 0.1 只覆盖 m、3m−2、3m+2 中至少一个为素数、素数的两倍或四倍的情形。此次核读未发现覆盖同一无界命题的完整外部解答。开放问题分类与原刊问句一致，数论、丢番图方程、研究论文和经典名题标签与来源和内容一致。",
+  "source_digest": "ef625bf4346412df14f7bc75792f57c9605eef612cb61c964e6a9d4a2d15a3b0",
+  "target_id": "proposition"
+}

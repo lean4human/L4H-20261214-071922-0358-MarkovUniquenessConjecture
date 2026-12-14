@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A Markov triple is a positive integer solution $(x,y,z)$ of the Markov equation\n$$\nx^2+y^2+z^2=3xyz.\n$$",
+      "id": "en-equation",
+      "lean_fragment": "let isMarkovTriple : ℕ → ℕ → ℕ → Prop := fun x y z =>\n  0 < x ∧ x ≤ y ∧ y ≤ z ∧ x ^ 2 + y ^ 2 + z ^ 2 = 3 * x * y * z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "正整数三元组 $(x,y,z)$ 满足下式时，称为 Markov 三元组。\n\n$$\nx^2+y^2+z^2=3xyz.\n$$",
+      "id": "zh-equation",
+      "lean_fragment": "let isMarkovTriple : ℕ → ℕ → ℕ → Prop := fun x y z =>\n  0 < x ∧ x ≤ y ∧ y ≤ z ∧ x ^ 2 + y ^ 2 + z ^ 2 = 3 * x * y * z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A triple is normalized when $1\\le x\\le y\\le z$. Permutations of the same triple count once.",
+      "id": "en-normalization",
+      "lean_fragment": "0 < x ∧ x ≤ y ∧ y ≤ z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "标准化要求 $1\\le x\\le y\\le z$，同一三元组的排列只计一次。",
+      "id": "zh-normalization",
+      "lean_fragment": "0 < x ∧ x ≤ y ∧ y ≤ z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer is a Markov number if it occurs as a coordinate in a Markov triple.",
+      "id": "en-markov-number",
+      "lean_fragment": "(∃ a b : ℕ, isMarkovTriple c a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "能作为任一 Markov 三元组的某个坐标出现的正整数称为 Markov 数。",
+      "id": "zh-markov-number",
+      "lean_fragment": "(∃ a b : ℕ, isMarkovTriple c a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is each positive integer $m$ the largest coordinate of at most one normalized Markov triple? Equivalently, is every Markov number the largest coordinate of exactly one normalized Markov triple?",
+      "id": "en-uniqueness",
+      "lean_fragment": "∀ c : ℕ, (∃ a b : ℕ, isMarkovTriple c a b) →\n  ∃! q : ℕ × ℕ, isMarkovTriple q.1 q.2 c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $m$，是否至多有一个标准化 Markov 三元组以它为最大坐标？等价地，每个 Markov 数是否恰好是一个标准化 Markov 三元组的最大坐标？",
+      "id": "zh-uniqueness",
+      "lean_fragment": "∀ c : ℕ, (∃ a b : ℕ, isMarkovTriple c a b) →\n  ∃! q : ℕ × ℕ, isMarkovTriple q.1 q.2 c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0b1a36a5083cd7e25a2e62689770ecb636e8196a",
+  "reading": {
+    "en": {
+      "contribution": "A Lean proof of the frozen proposition establishes unrestricted uniqueness. A Lean proof of its negation settles the original collision question affirmatively.",
+      "credit": "Markov studied the underlying equation. Georg Frobenius posed the maximal-coordinate question in 1913. Arthur Baragar proved uniqueness for restricted maxima. Hu Tan and Ying Zhang reported a bounded computation in arXiv:2611.01007v1. The Lean statement follows the pinned Formal Conjectures declaration.",
+      "motivation": "The Markov equation has many positive integer solutions. The question asks whether knowing the maximum fixes the other two coordinates once a triple is sorted.",
+      "statement": "Is each positive integer $m$ the largest coordinate of at most one normalized Markov triple? Equivalently, is every Markov number the largest coordinate of exactly one normalized Markov triple?",
+      "title": "Markov Uniqueness Conjecture"
+    },
+    "zh": {
+      "contribution": "证明冻结的 Lean 命题即可确立无上界的唯一性。证明其否定，则对原刊提出的碰撞问题给出肯定答案。",
+      "credit": "Markov 研究了这个方程。Georg Frobenius 于 1913 年提出最大坐标唯一性问题。Arthur Baragar 证明了特定最大坐标的情形。Hu Tan 与 Ying Zhang 在 arXiv:2611.01007v1 报告有界计算。Lean 陈述采用 Formal Conjectures 的固定声明。",
+      "motivation": "Markov 方程有许多正整数解。将三元组按非降序排列后，问题是最大坐标能否确定另两个坐标。",
+      "statement": "对每个正整数 $m$，是否至多有一个标准化 Markov 三元组以它为最大坐标？等价地，每个 Markov 数是否恰好是一个标准化 Markov 三元组的最大坐标？",
+      "title": "Markov 数唯一性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-071922-0358-MarkovUniquenessConjecture",
+  "review_scope": {
+    "boundary_cases": "允许相等坐标，保留 (1,1,1) 和 (1,1,2)。在 c=0 时前件为假，未在任何解出现的正整数对应空集。发生反例时需要共享最大值的两个不同标准化解。",
+    "correspondence": {
+      "conclusion": "固定 c 后恰有一个 q 使 (q.1,q.2,c) 成为标准化解。每个 Markov 数都有最大值见证，故这等价于所有正整数作最大值时至多有一个解。",
+      "correspondence": "目标逐字保留上游三元组谓词的四个合取条件，并把上游 IsMarkovNumber 的存在量词内联。上游主声明的全称、蕴含和唯一存在的范围与当前 Lean 一致。",
+      "definitions": "正整数 Markov 三元组满足平方和为坐标乘积的三倍。标准化是非降序排序。固定末项 c 后，自然数对对应其余两个坐标。",
+      "hypotheses": "量词 c 的论域为自然数。前件存在自然数 a、b，使 (c,a,b) 满足方程与次序，因此只覆盖正的 Markov 数。上升替换把任一坐标的出现转成首项出现。",
+      "reviewer": "site-review-hd50Mue03p9FcgygbTxE2DTUZ2c2YGv2TAAz98JDMIc",
+      "scope": "命题同时覆盖所有最大值及两种裁决方向。Baragar 定理 0.1 的特定最大值与 Tan、Zhang 有条件的有限核验属于已发表的局部结果。本站完整裁决通过同一冻结目标的正式证明 CI 与交付回执记录。",
+      "source_statement": "Frobenius 1913 年第 1 节印本第 461 页，以 Bei Anwendung dieses Verfahrens 开头的一段，先说明一条固定 p 的链恰有一个以 p 为最大坐标的解，再问同一 p 能否有两条不同的链，即能否在两个解里都作最大值。"
+    },
+    "dependencies": "Lean 文件只导入 Mathlib。题面两种说法的等价使用方程对称性、唯一排序及固定坐标的 Vieta 替换。正向和反向的相应 Lean 证明均由题仓的正式流程验收。",
+    "domains": "所有三元组坐标、前件见证和结论中的二元组均为自然数。首项正性和次序排除零与负数。量词覆盖任意大的合格最大值。",
+    "nonvacuity": "对 c=1，(1,1,1) 同时提供前件和最大值见证。对 c=2，(2,5,29) 提供首项见证，(1,1,2) 提供最大值见证。",
+    "preparer": "site-publication-0b1a36a5083cd7e25a2e62689770ecb636e8196a",
+    "reviewer": "site-review-hd50Mue03p9FcgygbTxE2DTUZ2c2YGv2TAAz98JDMIc",
+    "source_sha256": "ef625bf4346412df14f7bc75792f57c9605eef612cb61c964e6a9d4a2d15a3b0",
+    "target_digest": "a2dd0baae914e076c5ef62885fc68648ff04b6d539fb68fd5d40cb63e0bc07c0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Georg Frobenius"
+    ],
+    "locator": "Frobenius (1913), § 1, printed p. 461, paragraph beginning “Bei Anwendung dieses Verfahrens”. Definition in § 1, p. 459, equation (1).",
+    "path": "README.md",
+    "prior_credit": "Georg Frobenius posed the uniqueness question in 1913. Hu Tan and Ying Zhang restated the conjecture and reported a bounded computational verification in arXiv:2611.01007v1.",
+    "revision": "0b1a36a5083cd7e25a2e62689770ecb636e8196a",
+    "sha256": "ef625bf4346412df14f7bc75792f57c9605eef612cb61c964e6a9d4a2d15a3b0"
+  },
+  "source_digest": "ef625bf4346412df14f7bc75792f57c9605eef612cb61c964e6a9d4a2d15a3b0",
+  "sources": {
+    "README.md": {
+      "sha256": "ef625bf4346412df14f7bc75792f57c9605eef612cb61c964e6a9d4a2d15a3b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet isMarkovTriple : ℕ → ℕ → ℕ → Prop := fun x y z =>\n  0 < x ∧ x ≤ y ∧ y ≤ z ∧ x ^ 2 + y ^ 2 + z ^ 2 = 3 * x * y * z\n∀ c : ℕ, (∃ a b : ℕ, isMarkovTriple c a b) →\n  ∃! q : ℕ × ℕ, isMarkovTriple q.1 q.2 c\n)\n",
+    "state": "preparing",
+    "target_digest": "a2dd0baae914e076c5ef62885fc68648ff04b6d539fb68fd5d40cb63e0bc07c0"
+  },
+  "target_id": "proposition"
+}
